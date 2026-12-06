@@ -1,0 +1,57 @@
+[
+  {
+    "id": "complete-details",
+    "text": "Please send my invoice.\nGuest: Alex Example\nCity: Denver\nCheck-in: 2026-02-01\nCheck-out: 2026-02-03",
+    "expected": {
+      "extracted": { "guestName": "Alex Example", "city": "Denver", "startDate": "2026-02-01", "endDate": "2026-02-03" },
+      "classification": "can_send_invoice",
+      "missingFields": [],
+      "outcome": "match",
+      "matchedInvoiceIds": ["INV-1001"]
+    }
+  },
+  {
+    "id": "missing-dates",
+    "text": "Please send my invoice.\nGuest: Alex Example\nCity: Denver",
+    "expected": {
+      "extracted": { "guestName": "Alex Example", "city": "Denver" },
+      "classification": "needs_more_information",
+      "missingFields": ["startDate", "endDate"],
+      "outcome": "needs_more_information",
+      "matchedInvoiceIds": []
+    }
+  },
+  {
+    "id": "direct-id",
+    "text": "Please send my invoice.\nInvoice ID: INV-1002",
+    "expected": {
+      "extracted": { "invoiceId": "INV-1002" },
+      "classification": "can_send_invoice",
+      "missingFields": [],
+      "outcome": "match",
+      "matchedInvoiceIds": ["INV-1002"]
+    }
+  },
+  {
+    "id": "not-an-invoice-request",
+    "text": "What is on the cafe menu?",
+    "expected": {
+      "extracted": {},
+      "classification": "not_sure",
+      "missingFields": [],
+      "outcome": "not_sure",
+      "matchedInvoiceIds": []
+    }
+  },
+  {
+    "id": "no-matching-invoice",
+    "text": "Please send my invoice.\nInvoice ID: INV-9999",
+    "expected": {
+      "extracted": { "invoiceId": "INV-9999" },
+      "classification": "can_send_invoice",
+      "missingFields": [],
+      "outcome": "no_match",
+      "matchedInvoiceIds": []
+    }
+  }
+]
