@@ -1,6 +1,6 @@
 # Invoice email workflow demo
 
-This is a standalone, synthetic illustration of an invoice-email agent workflow. It accepts a message, extracts fields, classifies intent, looks up a sample invoice, and prepares a simulated reply or asks for missing information. It does **not** connect to an inbox, send emails, call an AI model, or use real customer data.
+This is an example of an invoice-email agent workflow. It accepts a message, extracts fields, classifies intent, looks up a sample invoice, and prepares a simulated reply or asks for missing information. It does **not** connect to an inbox, send emails, call an AI model, or use real customer data.
 
 The included `demoAgent` is a deterministic stand-in, not an AI model. Its confidence and reason are illustrative—not measured model confidence or model reasoning. An actual model can be supplied through the `agent` parameter to `processEmail`; it must return the same decision shape. The offline checks do not establish how a real model performs.
 
